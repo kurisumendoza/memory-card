@@ -1,0 +1,7 @@
+.titleBtnsContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.recordsContainer {
+}
