@@ -1,4 +1,5 @@
 import Button from '../../shared/Button/Button';
+import Records from '../Records/Records';
 import styles from './TitleScreen.module.css';
 
 function TitleScreen() {
@@ -11,7 +12,9 @@ function TitleScreen() {
         <Button text="Difficulty: Easy" />
         <Button text="Reset Records" />
       </div>
-      <div className={styles.recordsContainer}></div>
+      <div className={styles.recordsContainer}>
+        <Records />
+      </div>
     </>
   );
 }
