@@ -1,5 +1,5 @@
 import './App.css';
-import TitleScreen from './components/TitleScreen/TitleScreen';
+import TitleScreen from './components/title/TitleScreen/TitleScreen';
 
 function App() {
   return (
