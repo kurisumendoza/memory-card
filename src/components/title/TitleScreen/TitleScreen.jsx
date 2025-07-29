@@ -1,3 +1,4 @@
+import Window from '../../shared/Window/Window';
 import Button from '../../shared/Button/Button';
 import Records from '../Records/Records';
 import logo from '../../../assets/title-stylized.png';
@@ -9,12 +10,16 @@ function TitleScreen() {
       <div className={styles.titleScreenLogo}>
         <img src={logo} alt="" />
       </div>
-      <div className={styles.titleBtnsContainer}>
-        <Button text="Start Game" />
-        {/* 'Easy' will be dynamically changed */}
-        <Button text="Difficulty: Easy" />
-        <Button text="Records" />
-      </div>
+      <Window
+        className={styles.titleBtnsContainer}
+        content={
+          <>
+            <Button text="Start Game" />
+            <Button text="Difficulty: Easy" />
+            <Button text="Records" />
+          </>
+        }
+      />
     </div>
   );
 }
