@@ -1,7 +1,18 @@
+.titleScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titleScreenLogo {
+  grid-column: span 2;
+}
+
+.titleScreenLogo img {
+  max-height: 60vh;
+}
+
 .titleBtnsContainer {
   display: flex;
   flex-direction: column;
-}
-
-.recordsContainer {
 }
