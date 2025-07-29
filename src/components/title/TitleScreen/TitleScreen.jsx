@@ -11,12 +11,12 @@ function TitleScreen() {
         <img src={logo} alt="" />
       </div>
       <Window
-        className={styles.titleBtnsContainer}
+        title="LogOn"
         content={
           <>
-            <Button text="Start Game" />
-            <Button text="Difficulty: Easy" />
-            <Button text="Records" />
+            <Button className={styles.titleBtn} text="Start Game" />
+            <Button className={styles.titleBtn} text="Difficulty: Easy" />
+            <Button className={styles.titleBtn} text="Records" />
           </>
         }
       />

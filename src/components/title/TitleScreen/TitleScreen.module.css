@@ -11,7 +11,15 @@
   max-height: 60vh;
 }
 
-.titleBtnsContainer {
-  display: flex;
-  flex-direction: column;
+.titleBtn {
+  background-color: transparent;
+  border: none;
+  text-align: start;
+  padding: 3px 1rem;
+}
+
+.titleBtn:hover,
+.titleBtn:focus {
+  background-color: #cbdffd;
+  outline: none;
 }
