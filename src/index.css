@@ -5,6 +5,7 @@
 }
 
 :root {
+  /* Styles for Window components*/
   --options-highlight: #cbdffd; /* Options highlight */
   --window-border: #e0e0e0;
   --window-background: #fafafa;
