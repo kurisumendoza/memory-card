@@ -1,7 +1,22 @@
 body {
   font-family: Tahoma, Arial, sans-serif;
+  background-image: url('./assets/desktop.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 main {
   padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-image: url('./assets/mobile.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
 }
