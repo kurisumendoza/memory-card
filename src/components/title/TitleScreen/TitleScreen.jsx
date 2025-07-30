@@ -19,6 +19,15 @@ function TitleScreen() {
             <Button className={styles.titleBtn} text="Records" />
           </>
         }
+        footerBtn={
+          <>
+            <Button
+              className={styles.footerBtn}
+              text="OK"
+              defaultStyle={true}
+            />
+          </>
+        }
       />
     </div>
   );

@@ -30,7 +30,11 @@
 }
 
 .windowFooter {
-  height: 2rem;
+  display: flex;
+  justify-content: end;
+  padding: 5px;
+  gap: 5px;
+  height: 2.25rem;
   border-top: 2px solid #e0e0e0;
   border-bottom-left-radius: 2.5px;
   border-bottom-right-radius: 2.5px;
