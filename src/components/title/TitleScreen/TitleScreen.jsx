@@ -12,10 +12,10 @@ function TitleScreen({ setIsGame }) {
     RECORDS: 'records',
   };
 
-  const [okBtn, setOkBtn] = useState();
+  const [activeOption, setActiveOption] = useState(OPTIONS.START);
 
   const handleOkBtnClick = () => {
-    if (okBtn === OPTIONS.START) setIsGame(true);
+    if (activeOption === OPTIONS.START) setIsGame(true);
   };
 
   return (
@@ -28,19 +28,25 @@ function TitleScreen({ setIsGame }) {
         content={
           <>
             <Button
-              className={styles.titleBtn}
+              className={`${styles.titleOption} ${
+                OPTIONS.START === activeOption ? styles.active : ''
+              }`}
               text="Start Game"
-              onClick={() => setOkBtn(OPTIONS.START)}
+              onClick={() => setActiveOption(OPTIONS.START)}
             />
             <Button
-              className={styles.titleBtn}
+              className={`${styles.titleOption} ${
+                OPTIONS.DIFFICULTY === activeOption ? styles.active : ''
+              }`}
               text="Difficulty - Easy"
-              onClick={() => setOkBtn(OPTIONS.DIFFICULTY)}
+              onClick={() => setActiveOption(OPTIONS.DIFFICULTY)}
             />
             <Button
-              className={styles.titleBtn}
+              className={`${styles.titleOption} ${
+                OPTIONS.RECORDS === activeOption ? styles.active : ''
+              }`}
               text="Records"
-              onClick={() => setOkBtn(OPTIONS.RECORDS)}
+              onClick={() => setActiveOption(OPTIONS.RECORDS)}
             />
           </>
         }

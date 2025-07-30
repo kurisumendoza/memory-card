@@ -11,15 +11,18 @@
   max-height: 60vh;
 }
 
-.titleBtn {
+.titleOption {
   background-color: transparent;
   border: none;
   text-align: start;
   padding: 3px 1rem;
 }
 
-.titleBtn:hover,
-.titleBtn:focus {
+.titleOption:hover {
   background-color: var(--options-highlight);
   outline: none;
+}
+
+.active {
+  background-color: var(--options-highlight);
 }
