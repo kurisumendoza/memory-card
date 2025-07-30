@@ -3,3 +3,48 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+:root {
+  --options-highlight: #cbdffd; /* Options highlight */
+  --window-border: #e0e0e0;
+  --window-background: #fafafa;
+  --window-icon-border: #3f5486;
+  --window-bar-bottom-border: #333333;
+  --button-border: #bebebe;
+  --button-bottom-border: #818181;
+
+  /* Gradients used in buttons and title bar */
+  --blue-gradient: linear-gradient(
+    180deg,
+    #86a0d0 0%,
+    #dceef7 15%,
+    #7998d3 50%,
+    #c9e9f8 90%,
+    #dceef7 100%
+  );
+  --gray-gradient: linear-gradient(
+    180deg,
+    #e7e7e7 0%,
+    #e9e9e9 20%,
+    #d3d3d3 40%,
+    #f1f1f1 60%,
+    #eeeeee 100%
+  );
+  --title-bar-icon-gradient: radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.9) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle, #869dd4 0%, #3a4f82 100%);
+  --window-footer-gradient: repeating-linear-gradient(
+    180deg,
+    #fafafa 0px,
+    #eeeeee 4px,
+    #fafafa 4px
+  );
+}

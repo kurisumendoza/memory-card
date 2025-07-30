@@ -1,7 +1,7 @@
 .windowContainer {
   width: 70%;
   max-width: 400px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--window-border);
   border-radius: 5px;
 }
 
@@ -9,15 +9,8 @@
   display: flex;
   align-items: center;
   padding: 2px 0.5rem;
-  border-bottom: 3px solid #000000;
-  background: linear-gradient(
-    180deg,
-    #86a0d0 0%,
-    #dceef7 15%,
-    #7998d3 50%,
-    #c9e9f8 90%,
-    #dceef7 100%
-  );
+  border-bottom: 2px solid var(--window-bar-bottom-border);
+  background: var(--blue-gradient);
   border-top-left-radius: 2.5px;
   border-top-right-radius: 2.5px;
 }
@@ -25,8 +18,8 @@
 .windowContentContainer {
   display: flex;
   flex-direction: column;
-  padding: 1rem 0 2.5rem 0;
-  background-color: #fafafa;
+  padding: 0.5rem 0 2.5rem 0;
+  background-color: var(--window-background);
 }
 
 .windowFooter {
@@ -35,13 +28,8 @@
   padding: 5px;
   gap: 5px;
   height: 2.25rem;
-  border-top: 2px solid #e0e0e0;
+  border-top: 2px solid var(--window-border);
   border-bottom-left-radius: 2.5px;
   border-bottom-right-radius: 2.5px;
-  background: repeating-linear-gradient(
-    180deg,
-    #fafafa 0px,
-    #eeeeee 4px,
-    #fafafa 4px
-  );
+  background: var(--window-footer-gradient);
 }

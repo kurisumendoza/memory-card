@@ -20,6 +20,6 @@
 
 .titleBtn:hover,
 .titleBtn:focus {
-  background-color: #cbdffd;
+  background-color: var(--options-highlight);
   outline: none;
 }

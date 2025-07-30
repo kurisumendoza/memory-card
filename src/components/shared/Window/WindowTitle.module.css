@@ -2,17 +2,7 @@
   height: 14px;
   width: 14px;
   border-radius: 50%;
-  border: 2px solid #3f5486;
+  border: 2px solid var(--window-icon-border);
   margin-right: 3px;
-  background: radial-gradient(
-      circle at 30% 30%,
-      rgba(255, 255, 255, 0.9) 0%,
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 80% 80%,
-      rgba(255, 255, 255, 0.4) 0%,
-      transparent 50%
-    ),
-    radial-gradient(circle, #869dd4 0%, #3a4f82 100%);
+  background: var(--title-bar-icon-gradient);
 }
