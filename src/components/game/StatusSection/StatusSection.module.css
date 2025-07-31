@@ -1,0 +1,29 @@
+.gameLogo {
+  height: 30%;
+  width: 90%;
+  object-fit: fill;
+}
+
+.gameLogo img {
+  height: 100%;
+  width: 80%;
+}
+
+.imageDecor {
+  margin-top: auto;
+  width: 90%;
+  filter: brightness(1.5);
+}
+
+.statContainer {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  gap: 5px;
+}
+
+.resetBtn {
+  align-self: center;
+  padding: 1px;
+  width: 80%;
+}

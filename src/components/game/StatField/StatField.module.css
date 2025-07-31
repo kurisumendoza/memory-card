@@ -1,0 +1,43 @@
+.statContainer {
+  display: grid;
+  grid-template-columns: 0.5fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  gap: 1px;
+  border-radius: 5px;
+}
+
+.stat,
+.value {
+  padding: 2px;
+  padding-left: 10px;
+}
+
+.stat {
+  background-color: var(--options-highlight);
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: var(--window-icon-border);
+  min-width: 40px;
+}
+
+.value {
+  background-color: var(--empty-card-sprite-bg);
+  border-bottom: 1px solid var(--empty-card-icon);
+  color: #3f3f3f;
+}
+
+.statContainer:first-of-type .stat {
+  border-top-left-radius: 5px;
+}
+
+.statContainer:first-of-type .value {
+  border-top-right-radius: 5px;
+}
+
+.statContainer:last-of-type .stat {
+  border-bottom-left-radius: 5px;
+}
+
+.statContainer:last-of-type .value {
+  border-bottom-right-radius: 5px;
+}

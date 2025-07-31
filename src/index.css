@@ -49,7 +49,7 @@
     #fafafa 4px
   );
 
-  /* Styles for game cards */
+  /* Styles for game cards and status section */
   --empty-card-sprite-bg: #e8e9fa;
   --empty-card-icon: #babde4;
 }

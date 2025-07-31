@@ -1,4 +1,5 @@
 import GameCard from '../GameCard/GameCard';
+import StatusSection from '../StatusSection/StatusSection';
 import styles from './GameScreen.module.css';
 
 function GameScreen() {
@@ -12,7 +13,9 @@ function GameScreen() {
             <GameCard key={crypto.randomUUID()} isEmpty={true} />
           ))}
         </div>
-        <div className={styles.statusContainer}></div>
+        <div className={styles.statusContainer}>
+          <StatusSection />
+        </div>
       </div>
     </>
   );
