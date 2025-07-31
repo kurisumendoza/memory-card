@@ -26,3 +26,13 @@
 .active {
   background-color: var(--options-highlight);
 }
+
+@media (max-width: 768px) {
+  .titleScreen {
+    height: 90svh;
+  }
+
+  .titleScreenLogo img {
+    max-height: 60svh;
+  }
+}

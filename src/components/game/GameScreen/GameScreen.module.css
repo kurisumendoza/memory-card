@@ -1,0 +1,38 @@
+.gameContainer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 20px;
+  height: 90vh;
+  width: 100%;
+}
+
+.statusContainer {
+  background-color: burlywood;
+  width: 100%;
+  max-width: 20%;
+}
+
+@media (max-width: 768px) {
+  .gameContainer {
+    flex-direction: column;
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;
+    height: 75svh;
+  }
+
+  .statusContainer {
+    height: 15svh;
+    max-width: 100%;
+  }
+}

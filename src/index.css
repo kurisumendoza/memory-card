@@ -48,4 +48,8 @@
     #eeeeee 4px,
     #fafafa 4px
   );
+
+  /* Styles for game cards */
+  --empty-card-sprite-bg: #e8e9fa;
+  --empty-card-icon: #babde4;
 }

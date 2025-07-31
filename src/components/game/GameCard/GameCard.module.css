@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  background-color: var(--window-background);
+  border-radius: 5px;
+  padding: 5px;
+  padding-bottom: 10px;
+  color: #9ea4b3;
+  text-align: center;
+}
+
+.spriteContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 85%;
+  width: 100%;
+}
+
+.empty {
+  width: 100%;
+  background-color: var(--empty-card-sprite-bg);
+  font-size: 20px;
+}
+
+.emptyCard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--empty-card-sprite-bg);
+  background-color: var(--empty-card-icon);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding-bottom: 5px;
+  font-size: 25px;
+}
