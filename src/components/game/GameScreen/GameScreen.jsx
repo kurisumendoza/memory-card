@@ -2,7 +2,7 @@ import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import styles from './GameScreen.module.css';
 
-function GameScreen() {
+function GameScreen({ difficulty }) {
   const cardCount = Array.from({ length: 15 }); // temporary card count
 
   return (
@@ -14,7 +14,7 @@ function GameScreen() {
           ))}
         </div>
         <div className={styles.statusContainer}>
-          <StatusSection />
+          <StatusSection difficulty={difficulty} />
         </div>
       </div>
     </>

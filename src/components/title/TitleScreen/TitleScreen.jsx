@@ -2,20 +2,25 @@ import { useState } from 'react';
 import Window from '../../shared/Window/Window';
 import Button from '../../shared/Button/Button';
 import Records from '../Records/Records';
+import DifficultyOptions from '../DifficultyOptions/DifficultyOptions';
+import OPTIONS from '../../../constants/gameOptions';
 import logo from '../../../assets/title-stylized.png';
 import styles from './TitleScreen.module.css';
 
-function TitleScreen({ setIsGame }) {
-  const OPTIONS = {
-    START: 'start',
-    DIFFICULTY: 'difficulty',
-    RECORDS: 'records',
-  };
-
+function TitleScreen({ setIsGame, difficulty, setDifficulty }) {
+  const [activeWindow, setActiveWindow] = useState();
   const [activeOption, setActiveOption] = useState(OPTIONS.START);
 
   const handleOkBtnClick = () => {
     if (activeOption === OPTIONS.START) setIsGame(true);
+    if (activeOption === OPTIONS.DIFFICULTY)
+      setActiveWindow(
+        <DifficultyOptions
+          difficulty={difficulty}
+          setDifficulty={setDifficulty}
+          setActiveWindow={setActiveWindow}
+        />
+      );
   };
 
   return (
@@ -23,44 +28,46 @@ function TitleScreen({ setIsGame }) {
       <div className={styles.titleScreenLogo}>
         <img src={logo} alt="" />
       </div>
-      <Window
-        title="LogOn"
-        content={
-          <>
-            <Button
-              className={`${styles.titleOption} ${
-                OPTIONS.START === activeOption ? styles.active : ''
-              }`}
-              text="Start Game"
-              onClick={() => setActiveOption(OPTIONS.START)}
-            />
-            <Button
-              className={`${styles.titleOption} ${
-                OPTIONS.DIFFICULTY === activeOption ? styles.active : ''
-              }`}
-              text="Difficulty - Easy"
-              onClick={() => setActiveOption(OPTIONS.DIFFICULTY)}
-            />
-            <Button
-              className={`${styles.titleOption} ${
-                OPTIONS.RECORDS === activeOption ? styles.active : ''
-              }`}
-              text="Records"
-              onClick={() => setActiveOption(OPTIONS.RECORDS)}
-            />
-          </>
-        }
-        footerBtn={
-          <>
+      {activeWindow ? (
+        activeWindow
+      ) : (
+        <Window
+          title="LogOn"
+          content={
+            <>
+              <Button
+                className={`${styles.titleOption} ${
+                  activeOption === OPTIONS.START ? styles.active : ''
+                }`}
+                text="Start Game"
+                onClick={() => setActiveOption(OPTIONS.START)}
+              />
+              <Button
+                className={`${styles.titleOption} ${
+                  activeOption === OPTIONS.DIFFICULTY ? styles.active : ''
+                }`}
+                text={`Difficulty - ${difficulty}`}
+                onClick={() => setActiveOption(OPTIONS.DIFFICULTY)}
+              />
+              <Button
+                className={`${styles.titleOption} ${
+                  activeOption === OPTIONS.RECORDS ? styles.active : ''
+                }`}
+                text="Records"
+                onClick={() => setActiveOption(OPTIONS.RECORDS)}
+              />
+            </>
+          }
+          footerBtn={
             <Button
               className={styles.footerBtn}
               text="OK"
               onClick={handleOkBtnClick}
               defaultStyle={true}
             />
-          </>
-        }
-      />
+          }
+        />
+      )}
     </div>
   );
 }

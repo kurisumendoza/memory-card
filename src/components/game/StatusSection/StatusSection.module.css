@@ -4,11 +4,6 @@
   object-fit: fill;
 }
 
-.gameLogo img {
-  height: 100%;
-  width: 80%;
-}
-
 .imageDecor {
   margin-top: auto;
   width: 90%;
@@ -26,4 +21,29 @@
   align-self: center;
   padding: 1px;
   width: 80%;
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  .gameLogo,
+  .imageDecor {
+    display: none;
+  }
+
+  .statContainer {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+
+  .statusDetails {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    text-align: left;
+    margin-bottom: 3px;
+  }
+
+  .resetBtn {
+    width: 40%;
+  }
 }

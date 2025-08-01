@@ -1,0 +1,15 @@
+.difficultyOption {
+  background-color: transparent;
+  border: none;
+  text-align: start;
+  padding: 3px 1rem;
+}
+
+.difficultyOption:hover {
+  background-color: var(--options-highlight);
+  outline: none;
+}
+
+.active {
+  background-color: var(--options-highlight);
+}

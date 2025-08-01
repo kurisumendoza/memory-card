@@ -1,8 +1,7 @@
-.statContainer {
+.statFields {
   display: grid;
   grid-template-columns: 0.5fr 1fr;
-  grid-template-rows: repeat(4, auto);
-  gap: 1px;
+  grid-template-rows: repeat(5, auto);
   border-radius: 5px;
 }
 
@@ -14,10 +13,11 @@
 
 .stat {
   background-color: var(--options-highlight);
+  border-bottom: 1px solid var(--empty-card-sprite-bg);
   font-weight: bold;
   font-size: 0.85rem;
   color: var(--window-icon-border);
-  min-width: 40px;
+  min-width: 60px;
 }
 
 .value {
@@ -26,18 +26,60 @@
   color: #3f3f3f;
 }
 
-.statContainer:first-of-type .stat {
+.statFields:first-of-type .stat {
   border-top-left-radius: 5px;
 }
 
-.statContainer:first-of-type .value {
+.statFields:first-of-type .value {
   border-top-right-radius: 5px;
 }
 
-.statContainer:last-of-type .stat {
+.statFields:last-of-type .stat {
   border-bottom-left-radius: 5px;
+  border-bottom: none;
 }
 
-.statContainer:last-of-type .value {
+.statFields:last-of-type .value {
   border-bottom-right-radius: 5px;
+  border-bottom: none;
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  .statFields {
+    grid-template-columns: 0.6fr 1fr;
+  }
+
+  .stat,
+  .value {
+    padding-left: 7px;
+  }
+
+  .stat {
+    font-size: 0.75rem;
+  }
+
+  .value {
+    font-size: 0.85rem;
+  }
+
+  .statFields:first-of-type .value {
+    border-top-right-radius: 0;
+  }
+
+  .statFields:nth-child(2) .value {
+    border-top-right-radius: 5px;
+  }
+
+  .statFields:last-of-type .stat {
+    border-bottom-left-radius: 0;
+  }
+
+  .statFields:nth-child(5) .stat {
+    border-bottom-left-radius: 5px;
+    border-bottom: none;
+  }
+
+  .statFields:nth-child(5) .value {
+    border-bottom: none;
+  }
 }

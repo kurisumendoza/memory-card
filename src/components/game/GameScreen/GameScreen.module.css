@@ -25,7 +25,7 @@
   max-width: 20%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (orientation: portrait) {
   .gameContainer {
     flex-direction: column;
   }
@@ -38,7 +38,8 @@
   }
 
   .statusContainer {
-    height: 15svh;
+    padding: 5px;
+    flex-direction: row;
     max-width: 100%;
   }
 }
