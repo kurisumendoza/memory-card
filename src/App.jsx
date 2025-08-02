@@ -11,7 +11,7 @@ function App() {
   return (
     <main>
       {isGame ? (
-        <GameScreen difficulty={difficulty} />
+        <GameScreen difficulty={difficulty} setIsGame={setIsGame} />
       ) : (
         <TitleScreen
           setIsGame={setIsGame}

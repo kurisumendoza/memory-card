@@ -17,7 +17,7 @@
   gap: 5px;
 }
 
-.resetBtn {
+.quitBtn {
   align-self: center;
   padding: 1px;
   width: 80%;
@@ -43,7 +43,7 @@
     margin-bottom: 3px;
   }
 
-  .resetBtn {
+  .quitBtn {
     width: 40%;
   }
 }

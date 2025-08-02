@@ -4,7 +4,7 @@ import styles from './StatusSection.module.css';
 import logo from '../../../assets/title-stylized.png';
 import image from '../../../assets/poring-family.png';
 
-function StatusSection({ difficulty }) {
+function StatusSection({ difficulty, setIsOpen, isOpen }) {
   return (
     <>
       <img className={styles.gameLogo} src={logo} alt="" />
@@ -18,8 +18,9 @@ function StatusSection({ difficulty }) {
           <StatField stat="KILLS" value="0" />
         </div>
         <Button
-          className={styles.resetBtn}
+          className={styles.quitBtn}
           text="Quit Game"
+          onClick={() => setIsOpen(true)}
           defaultStyle={true}
         />
       </div>
