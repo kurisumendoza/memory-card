@@ -13,6 +13,10 @@
   cursor: pointer;
 }
 
+.card:hover {
+  outline: 5px solid var(--card-hover-outline);
+}
+
 .spriteContainer {
   display: flex;
   justify-content: center;
@@ -46,6 +50,15 @@
   .card {
     padding-bottom: 0;
     font-size: 0.85rem;
+  }
+
+  .card:hover {
+    outline: none;
+  }
+
+  .card:active {
+    outline: 3px solid var(--card-hover-outline);
+    -webkit-tap-highlight-color: transparent;
   }
 
   .emptyCard {
