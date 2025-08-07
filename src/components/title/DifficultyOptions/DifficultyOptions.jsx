@@ -21,21 +21,21 @@ function DifficultyOptions({ difficulty, setDifficulty, setActiveWindow }) {
             className={`${styles.difficultyOption} ${
               selectedDifficulty === DIFFICULTY.EASY ? styles.active : ''
             }`}
-            text={DIFFICULTY.EASY}
+            text={DIFFICULTY.EASY.label}
             onClick={() => setSelectedDifficulty(DIFFICULTY.EASY)}
           />
           <Button
             className={`${styles.difficultyOption} ${
               selectedDifficulty === DIFFICULTY.NORMAL ? styles.active : ''
             }`}
-            text={DIFFICULTY.NORMAL}
+            text={DIFFICULTY.NORMAL.label}
             onClick={() => setSelectedDifficulty(DIFFICULTY.NORMAL)}
           />
           <Button
             className={`${styles.difficultyOption} ${
               selectedDifficulty === DIFFICULTY.HARD ? styles.active : ''
             }`}
-            text={DIFFICULTY.HARD}
+            text={DIFFICULTY.HARD.label}
             onClick={() => setSelectedDifficulty(DIFFICULTY.HARD)}
           />
         </>

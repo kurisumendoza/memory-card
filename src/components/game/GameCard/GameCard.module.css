@@ -23,11 +23,17 @@
   align-items: center;
   height: 85%;
   width: 100%;
+  background-color: var(--empty-card-sprite-bg);
+}
+
+.spriteContainer img {
+  transform: scale(1.5);
+  max-width: 50%;
+  object-fit: contain;
 }
 
 .empty {
   width: 100%;
-  background-color: var(--empty-card-sprite-bg);
   font-size: 20px;
 }
 

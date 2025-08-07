@@ -46,7 +46,7 @@ function TitleScreen({ setIsGame, difficulty, setDifficulty }) {
                 className={`${styles.titleOption} ${
                   activeOption === OPTIONS.DIFFICULTY ? styles.active : ''
                 }`}
-                text={`Difficulty - ${difficulty}`}
+                text={`Difficulty - ${difficulty.label}`}
                 onClick={() => setActiveOption(OPTIONS.DIFFICULTY)}
               />
               <Button

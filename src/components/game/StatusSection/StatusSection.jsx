@@ -4,7 +4,7 @@ import styles from './StatusSection.module.css';
 import logo from '../../../assets/title-stylized.png';
 import image from '../../../assets/poring-family.png';
 
-function StatusSection({ difficulty, setIsOpen, isOpen }) {
+function StatusSection({ difficulty, setIsOpen }) {
   return (
     <>
       <img className={styles.gameLogo} src={logo} alt="" />
