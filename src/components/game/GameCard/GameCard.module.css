@@ -10,12 +10,12 @@
   padding-bottom: 10px;
   color: #9ea4b3;
   text-align: center;
-  cursor: pointer;
   overflow: hidden;
 }
 
-.card:hover {
+.card:not(:has(.empty)):hover {
   outline: 5px solid var(--card-hover-outline);
+  cursor: pointer;
 }
 
 .spriteContainer {
