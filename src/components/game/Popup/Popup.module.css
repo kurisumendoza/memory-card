@@ -1,5 +1,6 @@
 .popupContainer {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
   position: absolute;
   width: 100%;
   top: 0;
@@ -14,4 +15,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  opacity: 100;
+  pointer-events: all;
 }

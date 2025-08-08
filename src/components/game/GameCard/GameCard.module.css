@@ -18,6 +18,10 @@
   cursor: pointer;
 }
 
+.card:has(.empty) {
+  filter: brightness(0.9);
+}
+
 .spriteContainer {
   display: flex;
   justify-content: center;
