@@ -1,5 +1,6 @@
 import StatField from '../StatField/StatField';
 import Button from '../../shared/Button/Button';
+import Timer from '../Timer/Timer';
 import styles from './StatusSection.module.css';
 import logo from '../../../assets/title-stylized.png';
 import image from '../../../assets/poring-family.png';
@@ -10,7 +11,7 @@ function StatusSection({ difficulty, setIsOpen }) {
       <img className={styles.gameLogo} src={logo} alt="" />
       <div className={styles.statContainer}>
         <div className={styles.statusDetails}>
-          <StatField stat="TIME" value="00:05:00" />
+          <StatField stat="TIME" value={<Timer />} />
           <StatField stat="BEST" value="00:04:59" />
           <StatField stat="DIFF." value={difficulty} />
           <StatField stat="SCORE" value="5" />
