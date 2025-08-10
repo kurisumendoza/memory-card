@@ -20,6 +20,7 @@
 
 .card:has(.empty) {
   filter: brightness(0.9);
+  pointer-events: none;
 }
 
 .spriteContainer {
