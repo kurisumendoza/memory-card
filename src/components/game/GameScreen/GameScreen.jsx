@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import Popup from '../Popup/Popup';
@@ -12,24 +12,43 @@ function GameScreen({ difficulty, setIsGame }) {
   const [gameData, setGameData] = useState({ score: 0, tries: 1, kills: 0 });
 
   const monstersRef = useRef(new Set());
+  const spritesRef = useRef([]);
+
+  const assignSprites = useCallback(() => {
+    if (difficulty.positioning)
+      setSprites((s) => {
+        const spritesArr = [...s];
+        const toReplace = difficulty.positioning;
+
+        toReplace.forEach((index, i) => {
+          spritesArr[index] = spritesRef.current[i];
+        });
+
+        return spritesArr;
+      });
+    else setSprites(spritesRef.current);
+  }, [difficulty.positioning]);
+
+  const shuffleSprites = (array) => {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]]; // swap
+    }
+    return array;
+  };
 
   useEffect(() => {
     fetchSprite(difficulty.label).then((data) => {
-      const fetchedSprites = [...data];
-      if (difficulty.positioning)
-        setSprites((s) => {
-          const spritesArr = [...s];
-          const toReplace = difficulty.positioning;
-
-          toReplace.forEach((index, i) => {
-            spritesArr[index] = fetchedSprites[i];
-          });
-
-          return spritesArr;
-        });
-      else setSprites(data);
+      spritesRef.current = [...data];
+      assignSprites();
     });
-  }, [difficulty.label, difficulty.positioning]);
+    console.log('re-rendered');
+  }, [difficulty.label, assignSprites]);
+
+  useEffect(() => {
+    shuffleSprites(spritesRef.current);
+    assignSprites();
+  }, [gameData, assignSprites]);
 
   return (
     <>
