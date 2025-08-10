@@ -2,12 +2,12 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import Popup from '../Popup/Popup';
-import QuitGame from '../QuitGame/QuitGame';
 import fetchSprite from '../../../api/fetchSprites';
 import styles from './GameScreen.module.css';
 
 function GameScreen({ difficulty, setIsGame }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [popupContent, setPopupContent] = useState();
   const [sprites, setSprites] = useState(Array.from({ length: 15 }));
   const [gameData, setGameData] = useState({ score: 0, tries: 1, kills: 0 });
 
@@ -72,16 +72,12 @@ function GameScreen({ difficulty, setIsGame }) {
           <StatusSection
             difficulty={difficulty.label}
             setIsOpen={setIsOpen}
-            isOpen={isOpen}
-            monstersRef={monstersRef}
             gameData={gameData}
-            setGameData={setGameData}
+            setPopupContent={setPopupContent}
+            setIsGame={setIsGame}
           />
         </div>
-        <Popup
-          isOpen={isOpen}
-          content={<QuitGame setIsOpen={setIsOpen} setIsGame={setIsGame} />}
-        />
+        <Popup isOpen={isOpen} content={popupContent} />
       </div>
     </>
   );

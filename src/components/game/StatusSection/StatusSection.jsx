@@ -1,12 +1,23 @@
 import StatField from '../StatField/StatField';
 import Button from '../../shared/Button/Button';
+import QuitGame from '../QuitGame/QuitGame';
 import Timer from '../Timer/Timer';
 import styles from './StatusSection.module.css';
 import logo from '../../../assets/title-stylized.png';
 import image from '../../../assets/poring-family.png';
 
 // setGameData will be deleted if it's not needed when quitting the game
-function StatusSection({ difficulty, setIsOpen, gameData, setGameData }) {
+function StatusSection({
+  difficulty,
+  setIsOpen,
+  gameData,
+  setPopupContent,
+  setIsGame,
+}) {
+  const handleClick = () => {
+    setIsOpen(true);
+    setPopupContent(<QuitGame setIsOpen={setIsOpen} setIsGame={setIsGame} />);
+  };
   return (
     <>
       <img className={styles.gameLogo} src={logo} alt="" />
@@ -22,7 +33,7 @@ function StatusSection({ difficulty, setIsOpen, gameData, setGameData }) {
         <Button
           className={styles.quitBtn}
           text="Quit Game"
-          onClick={() => setIsOpen(true)}
+          onClick={handleClick}
           defaultStyle={true}
         />
       </div>
