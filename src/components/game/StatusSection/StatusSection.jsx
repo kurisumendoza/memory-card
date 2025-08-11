@@ -18,6 +18,7 @@ function StatusSection({
     setIsOpen(true);
     setPopupContent(<QuitGame setIsOpen={setIsOpen} setIsGame={setIsGame} />);
   };
+
   return (
     <>
       <img className={styles.gameLogo} src={logo} alt="" />

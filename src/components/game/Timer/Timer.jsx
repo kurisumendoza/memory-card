@@ -2,6 +2,7 @@ import { useStopwatch } from 'react-timer-hook';
 
 function Timer() {
   // totalSeconds will be used later for saving best time
+  // has start, pause, and reset methods
   const { totalSeconds, milliseconds, seconds, minutes } = useStopwatch({
     autoStart: true,
     interval: 100,

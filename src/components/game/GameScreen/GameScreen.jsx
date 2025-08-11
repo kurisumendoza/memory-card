@@ -62,6 +62,9 @@ function GameScreen({ difficulty, setIsGame }) {
                 sprite={<img src={sprite?.sprite} alt="" />}
                 monstersRef={monstersRef}
                 setGameData={setGameData}
+                setIsOpen={setIsOpen}
+                setIsGame={setIsGame}
+                setPopupContent={setPopupContent}
               />
             ) : (
               <GameCard key={crypto.randomUUID()} isEmpty={true} />
