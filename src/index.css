@@ -5,6 +5,8 @@
 }
 
 :root {
+  --loader-blue: #2d7eb4;
+
   /* Styles for Window components*/
   --options-highlight: #cbdffd;
   --window-border: #e0e0e0;

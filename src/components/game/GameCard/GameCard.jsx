@@ -3,6 +3,9 @@ import GameOver from '../GameOver/GameOver';
 import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameCard.module.css';
 
+import { useState, useEffect } from 'react';
+import LoadingIcon from '../LoadingIcon/LoadingIcon';
+
 function GameCard({
   name = 'Empty',
   sprite,
@@ -15,6 +18,16 @@ function GameCard({
   setTimerState,
   isEmpty = false,
 }) {
+  const [cardContent, setCardContent] = useState(<LoadingIcon />);
+
+  useEffect(() => {
+    const loadingTimer = setTimeout(() => {
+      setCardContent(sprite);
+    }, 1000);
+
+    return () => clearTimeout(loadingTimer);
+  }, [sprite]);
+
   const emptyCard = <div className={styles.emptyCard}>✕</div>;
   const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
 
@@ -64,7 +77,7 @@ function GameCard({
       <div
         className={`${styles.spriteContainer} ${isEmpty ? styles.empty : ''}`}
       >
-        {!isEmpty ? sprite : emptyCard}
+        {!isEmpty ? cardContent : emptyCard}
       </div>
       <p>{formattedName}</p>
     </div>
