@@ -18,10 +18,6 @@ const fetchSprite = async (difficultyLabel) => {
       monstersToFetch.map(async (id) => {
         const res = await fetch(proxy + url + id);
 
-        if (!res.ok) {
-          throw new Error('Failed to fetch sprite!');
-        }
-
         const data = await res.json();
         return { sprite: data.gif, name: data.monster_info };
       })
@@ -29,7 +25,7 @@ const fetchSprite = async (difficultyLabel) => {
 
     return res;
   } catch (error) {
-    console.error(error);
+    console.error('hello:', error);
   }
 };
 

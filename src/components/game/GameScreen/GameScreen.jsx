@@ -3,6 +3,7 @@ import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import Popup from '../Popup/Popup';
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
+import Error from '../Error/Error';
 import fetchSprite from '../../../api/fetchSprites';
 import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameScreen.module.css';
@@ -43,6 +44,11 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
     const loading = setTimeout(() => {
       setIsOpen(false);
       setIsLoading(false);
+
+      if (!spritesRef.current.length) {
+        setIsOpen(true);
+        setPopupContent(<Error setIsGame={setIsGame} />);
+      }
     }, 3000);
 
     return () => clearTimeout(loading);
