@@ -1,6 +1,6 @@
 .btnComponent {
   font-size: 0.9rem;
-  cursor: pointer;
+  cursor: url('/src/assets/select-cursor.png'), pointer;
 }
 
 .default {

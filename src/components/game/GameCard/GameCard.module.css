@@ -15,7 +15,6 @@
 
 .card:not(:has(.empty)):hover {
   outline: 5px solid var(--card-hover-outline);
-  cursor: pointer;
 }
 
 .card:has(.empty) {
@@ -36,6 +35,11 @@
   transform: scale(1.5);
   max-width: 50%;
   object-fit: contain;
+}
+
+.spriteContainer,
+.spriteContainer img {
+  cursor: url('/src/assets/attack-cursor.png'), pointer;
 }
 
 .empty {

@@ -1,5 +1,4 @@
-// const proxy = 'https://corsproxy.io/?';
-const proxy = 'https://cors-anywhere.herokuapp.com/';
+const proxy = 'https://corsproxy.io/?';
 const url = 'https://ragnapi.com/api/v1/old-times/monsters/';
 
 const MONSTER_IDS = {
