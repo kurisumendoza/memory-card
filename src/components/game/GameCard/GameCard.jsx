@@ -52,7 +52,10 @@ function GameCard({
       monstersRef.current.add(formattedName);
       setGameData((g) => ({ ...g, score: g.score + 1, kills: g.kills + 1 }));
 
-      if (monstersRef.current.size === difficulty.cards) openVictoryPopup();
+      if (monstersRef.current.size === difficulty.cards) {
+        monstersRef.current.clear();
+        openVictoryPopup();
+      }
     }
   };
 
