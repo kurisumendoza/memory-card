@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import Window from '../../shared/Window/Window';
 import Button from '../../shared/Button/Button';
-import Records from '../Records/Records';
 import DifficultyOptions from '../DifficultyOptions/DifficultyOptions';
+import Records from '../Records/Records';
+import HowToPlay from '../HowToPlay/HowToPlay';
 import OPTIONS from '../../../constants/gameOptions';
 import logo from '../../../assets/title-stylized.png';
 import styles from './TitleScreen.module.css';
@@ -25,6 +26,8 @@ function TitleScreen({ difficulty, bestTime, setIsGame, setDifficulty }) {
       setActiveWindow(
         <Records bestTime={bestTime} setActiveWindow={setActiveWindow} />
       );
+    if (activeOption === OPTIONS.HOWTO)
+      setActiveWindow(<HowToPlay setActiveWindow={setActiveWindow} />);
   };
 
   return (
@@ -59,6 +62,13 @@ function TitleScreen({ difficulty, bestTime, setIsGame, setDifficulty }) {
                 }`}
                 text="Records"
                 onClick={() => setActiveOption(OPTIONS.RECORDS)}
+              />
+              <Button
+                className={`${styles.titleOption} ${
+                  activeOption === OPTIONS.HOWTO ? styles.active : ''
+                }`}
+                text="How to Play?"
+                onClick={() => setActiveOption(OPTIONS.HOWTO)}
               />
             </>
           }
