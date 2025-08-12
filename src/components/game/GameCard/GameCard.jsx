@@ -28,7 +28,7 @@ function GameCard({
         setTimerState={setTimerState}
       />
     );
-    setTimerState(TIMER_STATES.PAUSE);
+    setTimerState(TIMER_STATES.COMPLETE);
   };
 
   const openGameOverPopup = () => {

@@ -6,7 +6,7 @@ import fetchSprite from '../../../api/fetchSprites';
 import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameScreen.module.css';
 
-function GameScreen({ difficulty, setIsGame }) {
+function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
   const [isOpen, setIsOpen] = useState(false);
   const [popupContent, setPopupContent] = useState();
   const [sprites, setSprites] = useState(Array.from({ length: 15 }));
@@ -76,8 +76,10 @@ function GameScreen({ difficulty, setIsGame }) {
           <StatusSection
             difficulty={difficulty.label}
             gameData={gameData}
+            bestTime={bestTime}
             timerState={timerState}
             setTimerState={setTimerState}
+            setBestTime={setBestTime}
             setIsOpen={setIsOpen}
             setPopupContent={setPopupContent}
             setIsGame={setIsGame}

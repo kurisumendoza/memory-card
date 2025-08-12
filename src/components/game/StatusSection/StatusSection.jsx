@@ -10,8 +10,10 @@ import image from '../../../assets/poring-family.png';
 function StatusSection({
   difficulty,
   gameData,
+  bestTime,
   timerState,
   setTimerState,
+  setBestTime,
   setIsOpen,
   setPopupContent,
   setIsGame,
@@ -29,10 +31,16 @@ function StatusSection({
           <StatField
             stat="TIME"
             value={
-              <Timer timerState={timerState} setTimerState={setTimerState} />
+              <Timer
+                difficulty={difficulty}
+                bestTime={bestTime}
+                timerState={timerState}
+                setTimerState={setTimerState}
+                setBestTime={setBestTime}
+              />
             }
           />
-          <StatField stat="BEST" value="00:04:59" />
+          <StatField stat="BEST" value={bestTime[difficulty].display} />
           <StatField stat="DIFF." value={difficulty} />
           <StatField stat="SCORE" value={gameData.score} />
           <StatField stat="TRIES" value={gameData.tries} />
