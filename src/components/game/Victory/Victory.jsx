@@ -8,7 +8,7 @@ function Victory({ setIsOpen, setIsGame, setGameData, setTimerState }) {
     if (isReplaying) {
       setIsOpen(false);
       setTimerState(TIMER_STATES.RESET);
-      setGameData((g) => ({ ...g, score: 0 }));
+      setGameData((g) => ({ ...g, count: 0 }));
     } else setIsGame(false);
   };
 

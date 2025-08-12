@@ -10,7 +10,7 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
   const [isOpen, setIsOpen] = useState(false);
   const [popupContent, setPopupContent] = useState();
   const [sprites, setSprites] = useState(Array.from({ length: 15 }));
-  const [gameData, setGameData] = useState({ score: 0, tries: 1, kills: 0 });
+  const [gameData, setGameData] = useState({ count: 0, tries: 1, kills: 0 });
   const [timerState, setTimerState] = useState(TIMER_STATES.INIT);
 
   const monstersRef = useRef(new Set());

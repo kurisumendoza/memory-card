@@ -42,7 +42,7 @@ function StatusSection({
           />
           <StatField stat="BEST" value={bestTime[difficulty].display} />
           <StatField stat="DIFF." value={difficulty} />
-          <StatField stat="SCORE" value={gameData.score} />
+          <StatField stat="COUNT" value={gameData.count} />
           <StatField stat="TRIES" value={gameData.tries} />
           <StatField stat="KILLS" value={gameData.kills} />
         </div>

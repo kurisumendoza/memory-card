@@ -45,12 +45,12 @@ function GameCard({
 
   const handleClick = () => {
     if (monstersRef.current.has(formattedName)) {
-      setGameData((g) => ({ ...g, score: 0, tries: g.tries + 1 }));
+      setGameData((g) => ({ ...g, count: 0, tries: g.tries + 1 }));
       monstersRef.current.clear();
       openGameOverPopup();
     } else {
       monstersRef.current.add(formattedName);
-      setGameData((g) => ({ ...g, score: g.score + 1, kills: g.kills + 1 }));
+      setGameData((g) => ({ ...g, count: g.count + 1, kills: g.kills + 1 }));
 
       if (monstersRef.current.size === difficulty.cards) {
         monstersRef.current.clear();
