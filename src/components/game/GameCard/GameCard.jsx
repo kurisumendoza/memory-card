@@ -1,3 +1,4 @@
+import Victory from '../Victory/Victory';
 import GameOver from '../GameOver/GameOver';
 import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameCard.module.css';
@@ -15,6 +16,19 @@ function GameCard({
 }) {
   const emptyCard = <div className={styles.emptyCard}>✕</div>;
   const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
+
+  const openVictoryPopup = () => {
+    setIsOpen(true);
+    setPopupContent(
+      <Victory
+        setIsOpen={setIsOpen}
+        setIsGame={setIsGame}
+        setGameData={setGameData}
+        setTimerState={setTimerState}
+      />
+    );
+    setTimerState(TIMER_STATES.PAUSE);
+  };
 
   const openGameOverPopup = () => {
     setIsOpen(true);
@@ -36,6 +50,8 @@ function GameCard({
     } else {
       monstersRef.current.add(formattedName);
       setGameData((g) => ({ ...g, score: g.score + 1, kills: g.kills + 1 }));
+
+      if (monstersRef.current.size === 5) openVictoryPopup();
     }
   };
 
