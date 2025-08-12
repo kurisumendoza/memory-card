@@ -6,6 +6,10 @@
 
 :root {
   --loader-blue: #2d7eb4;
+  --loading-bar-base: #666666;
+  --loading-bar-fill: #2c5686;
+  --loading-bar-text: #d1e000;
+  --loading-bar-border: #5082c2;
 
   /* Styles for Window components*/
   --options-highlight: #cbdffd;

@@ -25,6 +25,10 @@
   max-width: 20%;
 }
 
+.loading {
+  opacity: 0;
+}
+
 @media (max-width: 768px), (orientation: portrait) {
   .gameContainer {
     flex-direction: column;

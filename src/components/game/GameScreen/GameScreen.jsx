@@ -2,16 +2,18 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import Popup from '../Popup/Popup';
+import LoadingScreen from '../LoadingScreen/LoadingScreen';
 import fetchSprite from '../../../api/fetchSprites';
 import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameScreen.module.css';
 
 function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [popupContent, setPopupContent] = useState();
+  const [isOpen, setIsOpen] = useState(true);
+  const [popupContent, setPopupContent] = useState(<LoadingScreen />);
   const [sprites, setSprites] = useState(Array.from({ length: 15 }));
   const [gameData, setGameData] = useState({ count: 0, tries: 1, kills: 0 });
   const [timerState, setTimerState] = useState(TIMER_STATES.INIT);
+  const [isLoading, setIsLoading] = useState(true);
 
   const monstersRef = useRef(new Set());
   const spritesRef = useRef([]);
@@ -38,6 +40,15 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
   };
 
   useEffect(() => {
+    const loading = setTimeout(() => {
+      setIsOpen(false);
+      setIsLoading(false);
+    }, 3000);
+
+    return () => clearTimeout(loading);
+  }, []);
+
+  useEffect(() => {
     fetchSprite(difficulty.label).then((data) => {
       spritesRef.current = [...data];
       assignSprites();
@@ -52,7 +63,11 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
   return (
     <>
       <div className={styles.gameContainer}>
-        <div className={styles.cardsContainer}>
+        <div
+          className={`${styles.cardsContainer} ${
+            isLoading ? styles.loading : ''
+          }`}
+        >
           {sprites.map((sprite) =>
             sprite ? (
               <GameCard
@@ -72,7 +87,11 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
             )
           )}
         </div>
-        <div className={styles.statusContainer}>
+        <div
+          className={`${styles.statusContainer} ${
+            isLoading ? styles.loading : ''
+          }`}
+        >
           <StatusSection
             difficulty={difficulty.label}
             gameData={gameData}

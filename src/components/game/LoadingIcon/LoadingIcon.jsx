@@ -3,7 +3,7 @@ import styles from './LoadingIcon.module.css';
 function LoadingIcon() {
   return (
     <>
-      <div className={styles.loader}></div>
+      <div className={styles.loadingIcon}></div>
     </>
   );
 }
