@@ -1,10 +1,14 @@
 import Window from '../../shared/Window/Window';
 import Button from '../../shared/Button/Button';
+import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameOver.module.css';
 
-function GameOver({ setIsOpen, setIsGame }) {
+function GameOver({ setIsOpen, setIsGame, setTimerState }) {
   const confirmRetry = (isRetrying = true) => {
-    isRetrying ? setIsOpen(false) : setIsGame(false);
+    if (isRetrying) {
+      setIsOpen(false);
+      setTimerState(TIMER_STATES.RESET);
+    } else setIsGame(false);
   };
 
   return (

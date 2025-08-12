@@ -1,4 +1,5 @@
 import GameOver from '../GameOver/GameOver';
+import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameCard.module.css';
 
 function GameCard({
@@ -9,6 +10,7 @@ function GameCard({
   setIsOpen,
   setIsGame,
   setPopupContent,
+  setTimerState,
   isEmpty = false,
 }) {
   const emptyCard = <div className={styles.emptyCard}>✕</div>;
@@ -16,7 +18,14 @@ function GameCard({
 
   const openGameOverPopup = () => {
     setIsOpen(true);
-    setPopupContent(<GameOver setIsOpen={setIsOpen} setIsGame={setIsGame} />);
+    setPopupContent(
+      <GameOver
+        setIsOpen={setIsOpen}
+        setIsGame={setIsGame}
+        setTimerState={setTimerState}
+      />
+    );
+    setTimerState(TIMER_STATES.PAUSE);
   };
 
   const handleClick = () => {
@@ -28,8 +37,6 @@ function GameCard({
       monstersRef.current.add(formattedName);
       setGameData((g) => ({ ...g, score: g.score + 1, kills: g.kills + 1 }));
     }
-
-    console.log(monstersRef.current);
   };
 
   return (

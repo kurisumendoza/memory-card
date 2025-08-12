@@ -3,6 +3,7 @@ import GameCard from '../GameCard/GameCard';
 import StatusSection from '../StatusSection/StatusSection';
 import Popup from '../Popup/Popup';
 import fetchSprite from '../../../api/fetchSprites';
+import TIMER_STATES from '../../../constants/timerStates';
 import styles from './GameScreen.module.css';
 
 function GameScreen({ difficulty, setIsGame }) {
@@ -10,6 +11,7 @@ function GameScreen({ difficulty, setIsGame }) {
   const [popupContent, setPopupContent] = useState();
   const [sprites, setSprites] = useState(Array.from({ length: 15 }));
   const [gameData, setGameData] = useState({ score: 0, tries: 1, kills: 0 });
+  const [timerState, setTimerState] = useState(TIMER_STATES.INIT);
 
   const monstersRef = useRef(new Set());
   const spritesRef = useRef([]);
@@ -42,7 +44,6 @@ function GameScreen({ difficulty, setIsGame }) {
       spritesRef.current = [...data];
       assignSprites();
     });
-    console.log('re-rendered');
   }, [difficulty.label, assignSprites]);
 
   useEffect(() => {
@@ -65,6 +66,7 @@ function GameScreen({ difficulty, setIsGame }) {
                 setIsOpen={setIsOpen}
                 setIsGame={setIsGame}
                 setPopupContent={setPopupContent}
+                setTimerState={setTimerState}
               />
             ) : (
               <GameCard key={crypto.randomUUID()} isEmpty={true} />
@@ -74,8 +76,10 @@ function GameScreen({ difficulty, setIsGame }) {
         <div className={styles.statusContainer}>
           <StatusSection
             difficulty={difficulty.label}
-            setIsOpen={setIsOpen}
             gameData={gameData}
+            timerState={timerState}
+            setTimerState={setTimerState}
+            setIsOpen={setIsOpen}
             setPopupContent={setPopupContent}
             setIsGame={setIsGame}
           />

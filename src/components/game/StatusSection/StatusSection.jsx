@@ -9,8 +9,10 @@ import image from '../../../assets/poring-family.png';
 // setGameData will be deleted if it's not needed when quitting the game
 function StatusSection({
   difficulty,
-  setIsOpen,
   gameData,
+  timerState,
+  setTimerState,
+  setIsOpen,
   setPopupContent,
   setIsGame,
 }) {
@@ -24,7 +26,12 @@ function StatusSection({
       <img className={styles.gameLogo} src={logo} alt="" />
       <div className={styles.statContainer}>
         <div className={styles.statusDetails}>
-          <StatField stat="TIME" value={<Timer />} />
+          <StatField
+            stat="TIME"
+            value={
+              <Timer timerState={timerState} setTimerState={setTimerState} />
+            }
+          />
           <StatField stat="BEST" value="00:04:59" />
           <StatField stat="DIFF." value={difficulty} />
           <StatField stat="SCORE" value={gameData.score} />

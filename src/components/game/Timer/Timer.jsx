@@ -1,12 +1,23 @@
+import { useEffect } from 'react';
 import { useStopwatch } from 'react-timer-hook';
+import TIMER_STATES from '../../../constants/timerStates';
 
-function Timer() {
+function Timer({ timerState, setTimerState }) {
   // totalSeconds will be used later for saving best time
   // has start, pause, and reset methods
-  const { totalSeconds, milliseconds, seconds, minutes } = useStopwatch({
-    autoStart: true,
-    interval: 100,
-  });
+  const { totalSeconds, milliseconds, seconds, minutes, pause, reset } =
+    useStopwatch({
+      autoStart: true,
+      interval: 100,
+    });
+
+  useEffect(() => {
+    if (timerState === TIMER_STATES.PAUSE) pause();
+    if (timerState === TIMER_STATES.RESET) {
+      reset();
+      setTimerState(TIMER_STATES.INIT);
+    }
+  }, [timerState, setTimerState, pause, reset]);
 
   return (
     <>
