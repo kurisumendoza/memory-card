@@ -1,0 +1,15 @@
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 1rem;
+}
+
+.difficultyRecord {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--button-border);
+  font-size: 0.9rem;
+}

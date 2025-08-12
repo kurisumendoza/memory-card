@@ -42,14 +42,8 @@ function DifficultyOptions({ difficulty, setDifficulty, setActiveWindow }) {
       }
       footerBtn={
         <>
+          <Button text="OK" onClick={confirmDifficulty} defaultStyle={true} />
           <Button
-            className={styles.footerBtn}
-            text="OK"
-            onClick={confirmDifficulty}
-            defaultStyle={true}
-          />
-          <Button
-            className={styles.footerBtn}
             text="back"
             onClick={() => setActiveWindow()}
             defaultStyle={true}

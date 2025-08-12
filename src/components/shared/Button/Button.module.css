@@ -1,9 +1,11 @@
 .btnComponent {
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .default {
   min-width: 50px;
+  padding: 0 0.25rem;
   border-radius: 5px;
   border: 2px solid var(--button-border);
   border-bottom: 2px solid var(--button-bottom-border);
