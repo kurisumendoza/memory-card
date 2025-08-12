@@ -17,18 +17,16 @@ function GameScreen({ difficulty, setIsGame }) {
   const spritesRef = useRef([]);
 
   const assignSprites = useCallback(() => {
-    if (difficulty.positioning)
-      setSprites((s) => {
-        const spritesArr = [...s];
-        const toReplace = difficulty.positioning;
+    setSprites((s) => {
+      const spritesArr = [...s];
+      const toReplace = difficulty.positioning;
 
-        toReplace.forEach((index, i) => {
-          spritesArr[index] = spritesRef.current[i];
-        });
-
-        return spritesArr;
+      toReplace.forEach((index, i) => {
+        spritesArr[index] = spritesRef.current[i];
       });
-    else setSprites(spritesRef.current);
+
+      return spritesArr;
+    });
   }, [difficulty.positioning]);
 
   const shuffleSprites = (array) => {
@@ -62,6 +60,7 @@ function GameScreen({ difficulty, setIsGame }) {
                 name={sprite?.name}
                 sprite={<img src={sprite?.sprite} alt="" />}
                 monstersRef={monstersRef}
+                difficulty={difficulty}
                 setGameData={setGameData}
                 setIsOpen={setIsOpen}
                 setIsGame={setIsGame}

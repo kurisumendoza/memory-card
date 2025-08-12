@@ -7,6 +7,7 @@ function GameCard({
   name = 'Empty',
   sprite,
   monstersRef,
+  difficulty,
   setGameData,
   setIsOpen,
   setIsGame,
@@ -51,7 +52,7 @@ function GameCard({
       monstersRef.current.add(formattedName);
       setGameData((g) => ({ ...g, score: g.score + 1, kills: g.kills + 1 }));
 
-      if (monstersRef.current.size === 5) openVictoryPopup();
+      if (monstersRef.current.size === difficulty.cards) openVictoryPopup();
     }
   };
 
