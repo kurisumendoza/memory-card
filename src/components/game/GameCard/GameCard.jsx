@@ -57,6 +57,8 @@ function GameCard({
   };
 
   const handleClick = () => {
+    if (monstersRef.current.size === 0) setTimerState(TIMER_STATES.RESET);
+
     if (monstersRef.current.has(formattedName)) {
       setGameData((g) => ({ ...g, count: 0, tries: g.tries + 1 }));
       monstersRef.current.clear();

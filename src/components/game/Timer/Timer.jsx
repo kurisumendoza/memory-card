@@ -11,7 +11,7 @@ function Timer({
 }) {
   const { totalMilliseconds, milliseconds, seconds, minutes, pause, reset } =
     useStopwatch({
-      autoStart: true,
+      autoStart: false,
       interval: 100,
     });
 
@@ -50,7 +50,8 @@ function Timer({
       reset();
       setTimerState(TIMER_STATES.INIT);
     }
-  }, [timerState, setTimerState, pause, reset, compareBestTime]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timerState]);
 
   return <>{formattedTime()}</>;
 }
