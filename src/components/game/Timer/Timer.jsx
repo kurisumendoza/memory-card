@@ -1,6 +1,7 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { useStopwatch } from 'react-timer-hook';
 import TIMER_STATES from '../../../constants/timerStates';
+import { saveBestTime } from '../../../data/bestTimeStorage';
 
 function Timer({
   difficulty,
@@ -40,6 +41,7 @@ function Timer({
           display: timeSnapshot,
         },
       }));
+      saveBestTime(difficulty, totalMilliseconds, timeSnapshot);
     }
   }, [bestTime, setBestTime, setCurrentBest, difficulty, totalMilliseconds]);
 

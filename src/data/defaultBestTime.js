@@ -1,9 +1,9 @@
 import UNCLEARED from '../constants/uncleared';
 
-const bestTimeData = {
+const defaultBestTime = {
   Easy: { ms: null, display: UNCLEARED },
   Normal: { ms: null, display: UNCLEARED },
   Hard: { ms: null, display: UNCLEARED },
 };
 
-export default bestTimeData;
+export default defaultBestTime;
