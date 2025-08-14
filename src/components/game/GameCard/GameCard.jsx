@@ -29,7 +29,10 @@ function GameCard({
   }, [sprite]);
 
   const emptyCard = <div className={styles.emptyCard}>✕</div>;
-  const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
+  const formattedName = name
+    .split('_')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 
   const openVictoryPopup = () => {
     setIsOpen(true);
