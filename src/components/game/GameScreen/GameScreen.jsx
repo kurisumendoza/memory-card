@@ -50,10 +50,14 @@ function GameScreen({ difficulty, bestTime, setBestTime, setIsGame }) {
   }, []);
 
   useEffect(() => {
-    if (!isLoading && !spritesRef.current.length) {
-      setIsOpen(true);
-      setPopupContent(<Error setIsGame={setIsGame} />);
-    }
+    const fetchTimer = setTimeout(() => {
+      if (!isLoading && !spritesRef.current.length) {
+        setIsOpen(true);
+        setPopupContent(<Error setIsGame={setIsGame} />);
+      }
+    }, 3000);
+
+    return () => clearTimeout(fetchTimer);
   }, [isLoading, setIsGame]);
 
   useEffect(() => {
