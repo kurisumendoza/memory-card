@@ -8,7 +8,13 @@ import OPTIONS from '../../../constants/gameOptions';
 import logo from '../../../assets/title-stylized.png';
 import styles from './TitleScreen.module.css';
 
-function TitleScreen({ difficulty, bestTime, setIsGame, setDifficulty }) {
+function TitleScreen({
+  difficulty,
+  bestTime,
+  setBestTime,
+  setIsGame,
+  setDifficulty,
+}) {
   const [activeWindow, setActiveWindow] = useState();
   const [activeOption, setActiveOption] = useState(OPTIONS.START);
 
@@ -24,7 +30,11 @@ function TitleScreen({ difficulty, bestTime, setIsGame, setDifficulty }) {
       );
     if (activeOption === OPTIONS.RECORDS)
       setActiveWindow(
-        <Records bestTime={bestTime} setActiveWindow={setActiveWindow} />
+        <Records
+          bestTime={bestTime}
+          setBestTime={setBestTime}
+          setActiveWindow={setActiveWindow}
+        />
       );
     if (activeOption === OPTIONS.HOWTO)
       setActiveWindow(<HowToPlay setActiveWindow={setActiveWindow} />);

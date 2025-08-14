@@ -27,6 +27,7 @@ function App() {
         <TitleScreen
           difficulty={difficulty}
           bestTime={bestTime}
+          setBestTime={setBestTime}
           setIsGame={setIsGame}
           setDifficulty={setDifficulty}
         />
