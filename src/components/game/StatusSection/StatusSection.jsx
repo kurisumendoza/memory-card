@@ -5,6 +5,7 @@ import Timer from '../Timer/Timer';
 import styles from './StatusSection.module.css';
 import logo from '../../../assets/title-stylized.png';
 import image from '../../../assets/poring-family.png';
+import { useState } from 'react';
 
 // setGameData will be deleted if it's not needed when quitting the game
 function StatusSection({
@@ -23,6 +24,9 @@ function StatusSection({
     setPopupContent(<QuitGame setIsOpen={setIsOpen} setIsGame={setIsGame} />);
   };
 
+  // Matches display of Time and Best Time when Best Time is updated
+  const [currentBest, setCurrentBest] = useState(null);
+
   return (
     <>
       <img className={styles.gameLogo} src={logo} alt="" />
@@ -37,10 +41,15 @@ function StatusSection({
                 timerState={timerState}
                 setTimerState={setTimerState}
                 setBestTime={setBestTime}
+                currentBest={currentBest}
+                setCurrentBest={setCurrentBest}
               />
             }
           />
-          <StatField stat="BEST" value={bestTime[difficulty].display} />
+          <StatField
+            stat="BEST"
+            value={currentBest || bestTime[difficulty].display}
+          />
           <StatField stat="DIFF." value={difficulty} />
           <StatField stat="COUNT" value={gameData.count} />
           <StatField stat="TRIES" value={gameData.tries} />
