@@ -11,11 +11,18 @@ function Timer({
   setCurrentBest,
   currentBest,
 }) {
-  const { totalMilliseconds, milliseconds, seconds, minutes, pause, reset } =
-    useStopwatch({
-      autoStart: false,
-      interval: 100,
-    });
+  const {
+    totalMilliseconds,
+    milliseconds,
+    seconds,
+    minutes,
+    start,
+    pause,
+    reset,
+  } = useStopwatch({
+    autoStart: false,
+    interval: 100,
+  });
 
   const timeRef = useRef(null);
 
@@ -41,9 +48,10 @@ function Timer({
       pause();
       compareBestTime();
     }
+    if (timerState === TIMER_STATES.START) start();
     if (timerState === TIMER_STATES.PAUSE) pause();
     if (timerState === TIMER_STATES.RESET) {
-      reset();
+      reset(undefined, false);
       setTimerState(TIMER_STATES.INIT);
       setCurrentBest(null);
     }
